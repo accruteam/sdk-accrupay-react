@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Checkout to Branch
         uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
 
       - name: Extract branch name
         id: extract-branch
@@ -240,6 +242,6 @@ jobs:
           git checkout develop
           git reset --hard origin/develop
       
-          git merge origin/main -X theirs --no-ff --no-edit
+          git merge origin/main --no-ff --no-edit
           
           git push origin develop
