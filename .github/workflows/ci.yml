@@ -63,6 +63,60 @@ jobs:
             exit 1
           fi
 
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Run tests
+        id: test
+        run: |
+          set +e
+          TEST_OUTPUT=$(yarn test 2>&1)
+          TEST_EXIT_CODE=$?
+          set -e
+          
+          # Strip ANSI color codes from output
+          TEST_OUTPUT_CLEAN=$(echo "$TEST_OUTPUT" | sed 's/\x1b\[[0-9;]*m//g')
+          
+          # Display output in logs
+          echo "::group::Test Output"
+          echo "$TEST_OUTPUT_CLEAN"
+          echo "::endgroup::"
+          
+          # Add to step summary
+          {
+            echo "## Test Results"
+            echo ""
+            echo "**Status:** $([ $TEST_EXIT_CODE -eq 0 ] && echo '✅ Passed' || echo '❌ Failed')"
+            echo "**Exit Code:** $TEST_EXIT_CODE"
+            echo ""
+            echo "<details>"
+            echo "<summary>View Full Output</summary>"
+            echo ""
+            echo '```'
+            echo "$TEST_OUTPUT_CLEAN"
+            echo '```'
+            echo "</details>"
+            echo ""
+          } >> $GITHUB_STEP_SUMMARY
+          
+          if [ $TEST_EXIT_CODE -ne 0 ]; then
+            exit 1
+          fi
+
   build:
     name: Build
     runs-on: ubuntu-latest

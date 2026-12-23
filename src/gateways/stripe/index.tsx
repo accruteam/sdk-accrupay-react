@@ -16,14 +16,15 @@ const StripeGateway = memo(
         MerchantClientTransactionSessionGenericBaseConfig;
       const publicKey = config?.publicKey ?? null;
 
-      const [stripe, setStripe] = useState<Awaited<
-        ReturnType<typeof loadStripe>
-      > | null>(null);
+      const [loadedStripe, setLoadedStripe] = useState<{
+        publicKey: string;
+        instance: Awaited<ReturnType<typeof loadStripe>>;
+      } | null>(null);
 
       useEffect(() => {
         if (!publicKey || typeof publicKey !== 'string') {
           // eslint-disable-next-line react-hooks/set-state-in-effect
-          setStripe(null);
+          setLoadedStripe(null);
           onError?.(
             new Error(
               'Missing Stripe configuration: publicKey (publishable key) is required',
@@ -36,12 +37,12 @@ const StripeGateway = memo(
         loadStripe(publicKey)
           .then(instance => {
             if (!cancelled) {
-              setStripe(instance);
+              setLoadedStripe({ publicKey, instance });
             }
           })
           .catch(error => {
             if (!cancelled) {
-              setStripe(null);
+              setLoadedStripe(null);
               onError?.(
                 new Error(
                   `Failed to load Stripe: ${error instanceof Error ? error.message : String(error)}`,
@@ -54,7 +55,7 @@ const StripeGateway = memo(
         };
       }, [publicKey, onError]);
 
-      if (!stripe) {
+      if (!loadedStripe?.instance || loadedStripe.publicKey !== publicKey) {
         return null;
       }
 
@@ -69,7 +70,7 @@ const StripeGateway = memo(
       };
 
       return (
-        <Elements stripe={stripe}>
+        <Elements stripe={loadedStripe.instance}>
           <StripeProvider {...stripeProviderProps} ref={ref}>
             {children}
           </StripeProvider>

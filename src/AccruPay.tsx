@@ -30,6 +30,7 @@ const AccruPay = memo(
       merchantPublicId,
       transactionSessionId,
       preloadProvider,
+      preloadMerchantTransactionProviderId,
       environment = 'production',
       url,
       children,
@@ -86,11 +87,13 @@ const AccruPay = memo(
             setProvider(response.provider);
             setProviderBaseConfig(response.baseConfig);
             setTransactionSession(response.transactionSession);
-          } else if (preloadProvider) {
+          } else if (preloadProvider || preloadMerchantTransactionProviderId) {
             const response =
               await accruPayClient.transactionSession.getBaseConfig({
                 merchantPublicId,
                 transactionProvider: preloadProvider,
+                merchantTransactionProviderId:
+                  preloadMerchantTransactionProviderId,
               });
             if (abortController.signal.aborted) return;
             setProvider(response.provider);
@@ -119,6 +122,7 @@ const AccruPay = memo(
       merchantPublicId,
       transactionSessionId,
       preloadProvider,
+      preloadMerchantTransactionProviderId,
     ]);
 
     const submitPayment = useCallback(
