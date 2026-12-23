@@ -48,6 +48,7 @@
     "dev": "tsup --watch",
     "start": "./scripts/run.sh",
     "lint": "tsc --noEmit && eslint . --fix",
+    "test": "vitest run",
     "codegen": "graphql-codegen",
     "codegen:update": "graphql-codegen && yalc publish",
     "codegen:watch": "graphql-codegen -w",
@@ -81,6 +82,8 @@
     "@graphql-codegen/client-preset": "^5.2.4",
     "@graphql-codegen/introspection": "^5.0.1",
     "@graphql-codegen/schema-ast": "^5.0.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -94,6 +97,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
     "husky": "^9.1.6",
+    "jsdom": "^29.1.1",
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
     "react": "^19.2.4",
@@ -102,6 +106,7 @@
     "tsup": "^8.5.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.1",
+    "vitest": "^4.1.11",
     "yalc": "^1.0.0-pre.53"
   },
   "lint-staged": {

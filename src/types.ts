@@ -17,6 +17,7 @@ export type AccruPayParams = {
 
   transactionSessionId?: string | null;
   preloadProvider?: TRANSACTION_PROVIDER | null;
+  preloadMerchantTransactionProviderId?: string | null;
 
   environment?: 'production' | 'sandbox' | null;
   url?: string | null;
