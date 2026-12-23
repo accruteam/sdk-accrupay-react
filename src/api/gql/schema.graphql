@@ -1651,7 +1651,7 @@ type Query {
   adminUsers(after: ConnectionCursor, before: ConnectionCursor, email: String, emailVerified: Boolean, first: Int, id: String, last: Int, name: String, phone: String, phoneVerified: Boolean, skip: Int, sorting: [SortingFieldSchema!], take: Int): UserPaginationConnection!
   clientPublicTransactionGetPreSessionData(merchantPublicId: String!, transactionCode: String!, transactionId: String!): MerchantClientTransactionPreSessionData! @deprecated(reason: "Use query `clientPublicTransactionSessionBaseConfig` instead.")
   clientPublicTransactionSession(merchantPublicId: String!, transactionSessionId: String!): MerchantClientPublicTransactionSessionData!
-  clientPublicTransactionSessionBaseConfig(merchantPublicId: String!, transactionProvider: TRANSACTION_PROVIDER, transactionSessionId: String): MerchantClientTransactionSessionBaseConfig!
+  clientPublicTransactionSessionBaseConfig(merchantPublicId: String!, merchantTransactionProviderId: String, transactionProvider: TRANSACTION_PROVIDER, transactionSessionId: String): MerchantClientTransactionSessionBaseConfig!
   healthCheck: DateTimeISO!
   healthLivenessCheck: DateTimeISO!
   healthReadinessCheck: DateTimeISO!

@@ -82,6 +82,7 @@ type AccruPayParams = {
   merchantPublicId: string;
   transactionSessionId?: string | null;
   preloadProvider?: TRANSACTION_PROVIDER | null;
+  preloadMerchantTransactionProviderId?: string | null;
   environment?: 'production' | 'sandbox' | null;
   url?: string | null;
   children: ReactNode;
@@ -94,6 +95,8 @@ Use one of these modes:
   Use this when your backend already created a client transaction session.
 - `preloadProvider`
   Use this when you want to preload provider config without loading a session yet.
+  Add `preloadMerchantTransactionProviderId` to preload one specific gateway when the merchant has more than one gateway of that provider. Without it, the oldest enabled gateway of that provider is used. It also works on its own, without `preloadProvider`: the provider then comes from that gateway.
+  With Stripe, if the session you load later uses a different Stripe account, the payment form is rebuilt for that account: everything rendered inside `AccruPay` remounts, so the card fields and any state inside it are reset.
 
 ## Submission modes
 

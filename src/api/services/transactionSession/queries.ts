@@ -5,11 +5,13 @@ export const CLIENT_PUBLIC_TRANSACTION_SESSION_BASE_CONFIG_QUERY = gql(`
     $merchantPublicId: String!
     $transactionSessionId: String
     $transactionProvider: TRANSACTION_PROVIDER
+    $merchantTransactionProviderId: String
   ) {
     clientPublicTransactionSessionBaseConfig(
       merchantPublicId: $merchantPublicId
       transactionSessionId: $transactionSessionId
       transactionProvider: $transactionProvider
+      merchantTransactionProviderId: $merchantTransactionProviderId
     ) {
       provider
       data {
